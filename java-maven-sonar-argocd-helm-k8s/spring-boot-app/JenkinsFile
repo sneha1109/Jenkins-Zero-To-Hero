@@ -12,6 +12,23 @@ pipeline {
         //git branch: 'main', url: 'https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero.git'
       }
     }
+stage('Check Docker Version') {
+    steps {
+        sh '''
+            echo "Docker location:"
+            which docker
+
+            echo "Docker version:"
+            docker version
+
+            echo "Docker API version:"
+            echo $DOCKER_API_VERSION
+
+            echo "Docker environment:"
+            env | grep DOCKER
+        '''
+    }
+}
     stage('Build and Test') {
       steps {
         sh 'ls -ltr'
