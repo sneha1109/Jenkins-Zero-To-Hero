@@ -15,17 +15,10 @@ pipeline {
 stage('Check Docker Version') {
     steps {
         sh '''
-            echo "Docker location:"
+            echo "Checking Docker inside Jenkins agent"
             which docker
-
-            echo "Docker version:"
+            docker --version
             docker version
-
-            echo "Docker API version:"
-            echo $DOCKER_API_VERSION
-
-            echo "Docker environment:"
-            env | grep DOCKER
         '''
     }
 }
